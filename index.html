@@ -82,40 +82,25 @@ function claim(id){var m=MISSIONS.filter(function(z){return z.id==id})[0];if(S.c
 function resetGame(){if(confirm('Reiniciar todo o progresso da Fortaleza Aurora?')){S=fresh();save();tab='base';render();toast('Novo comando iniciado')}}
 function tick(){var r=rates();Object.keys(r).forEach(function(k){S.res[k]=Math.min(cap(),S.res[k]+r[k])});if(S.upgrade&&Date.now()>=S.upgrade.ends){var id=S.upgrade.id;S.levels[id]++;S.stats.upgrades++;S.upgrade=null;toast('Melhoria concluída: '+B.filter(function(b){return b.id==id})[0].n+' Nv. '+S.levels[id])}if(S.train&&Date.now()>=S.train.ends){var t=T.filter(function(z){return z.id==S.train.id})[0];S.troops[t.id]++;S.stats.trained++;S.train.count--;if(S.train.count>0)S.train.ends=Date.now()+t.time*1000;else{S.train=null;toast('Treinamento concluído')}}save();if(!$('battle').className)render()}
 (function init(){var away=Math.min(7200,Math.max(0,(Date.now()-(S.last||Date.now()))/1000));if(away>120){var r=rates(),g={};Object.keys(r).forEach(function(k){g[k]=Math.floor(r[k]*away*.5)});gain(g);setTimeout(function(){toast('Produção enquanto esteve fora: '+costText(g))},500)}render();setInterval(tick,1000)})();
-</script><script src="exp1.js"></script><script src="exp2.js"></script></body></html>
+
+</script>
+ <script src="exp1.js?v=2"></script>
+<script src="exp2.js"></script>
 <script src="exp3.js"></script>
 <script src="exp4.js"></script>
-
-
 <script src="exp5.js?v=2"></script>
-
 <script src="exp6.js"></script>
-
 <script src="exp7.js"></script>
-
 <script src="exp8.js"></script>
-
 <script src="exp9.js?v=2"></script>
-
-
-<script src="exp11.js"></script>
-
 <script src="exp10.js?v=3"></script>
+<script src="exp11.js"></script>
 <script src="exp12.js"></script>
-
-
-<script src="exp13.js?v=2"></script>
-
-<script src="exp1.js?v=2"></script><script>save();if(!sessionStorage.faRepair){sessionStorage.faRepair=1;location.reload()}</script></script>
-
 <script src="exp13.js?v=3"></script>
-
 <script src="exp14.js"></script>
-
 <script src="exp15.js"></script>
-
 <script src="exp16.js"></script>
-
 <script src="exp17.js"></script>
-
 <script src="exp18.js"></script>
+</body>
+</html>
