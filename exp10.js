@@ -1,4 +1,5 @@
 (function(){
+  
 if(!S.autoTrain)S.autoTrain={on:false,type:'inf',goal:50,last:Date.now(),total:0,report:''};
 var A=S.autoTrain;if(!A.type)A.type='inf';if(!A.goal)A.goal=50;if(!A.last)A.last=Date.now();
 function troop(){return T.find(function(t){return t.id===A.type})||T[0]}
@@ -15,3 +16,4 @@ function card(){var t=troop();var types=T.map(function(x){return '<button class=
 var prevRenderAuto=render;render=function(){prevRenderAuto();if(tab==='troops'){var scr=document.querySelector('#screen');if(scr&&!document.querySelector('#autoTrainCard')){var d=document.createElement('div');d.innerHTML=card();scr.insertBefore(d.firstChild,scr.firstChild)}}};
 setInterval(function(){var r=process(false);if(r.n>0&&tab==='troops'&&window.scrollY<80)render();else if(r.n>0)renderHeader()},1000);
 render();})();
+var NAMES={inf:'Infantaria',armor:'Blindado Leve',arty:'Artilharia',drone:'Drone de Ataque'};T.forEach(function(t){if(!t.name)t.name=NAMES[t.id]||t.id});
