@@ -17,3 +17,5 @@ if(typeof collectAllTasks==='function'&&!collectAllTasks.__audit){var prevCollec
 window.addEventListener('beforeunload',function(){try{save()}catch(e){}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)try{save()}catch(e){}});
 S.auditV=2;save();render();})();
+
+(function(){function clean(o,d){if(!o||typeof o!=='object'||d>6)return;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='number'&&!isFinite(v))o[k]=0;else if(v&&typeof v==='object')clean(v,d+1)})}clean(S,0);save();render()})();
