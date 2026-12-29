@@ -1,0 +1,6 @@
+(function(){
+var IMG={heroes:'media-generation-professional-cinematic-militar-0-b90e569f-482d-410f-90b1-cb90ea3018d4.webp',troops:'media-generation-professional-cinematic-militar-0-ad5f32d2-4300-4bf7-aa5f-408adc5f0bb9.webp',build:'media-generation-professional-cinematic-militar-0-2d80893c-e0d9-4026-a3e6-a4afde2492fe.webp',world:'media-generation-professional-cinematic-militar-0-1f0eaed1-464a-4352-a67b-4c9c6d39aaf4.webp'};
+function sprite(el,src,i,cols,rows){el.style.backgroundImage='url('+src+')';el.style.backgroundSize=(cols*100)+'% '+(rows*100)+'%';el.style.backgroundPosition=(cols>1?(i%cols)*(100/(cols-1)):0)+'% '+(rows>1?Math.floor(i/cols)*(100/(rows-1)):0)+'%';el.style.backgroundRepeat='no-repeat';el.style.overflow='hidden';Array.prototype.forEach.call(el.children,function(c){c.style.visibility='hidden'})}
+function apply(){var els=document.querySelectorAll('#screen .heroimg');if(tab==='heroes')els.forEach(function(el,i){sprite(el,IMG.heroes,i,4,2)});else if(tab==='troops')els.forEach(function(el,i){sprite(el,IMG.troops,i,4,2)});else if(tab==='base')els.forEach(function(el,i){sprite(el,IMG.build,i,4,2)});else if(tab==='world')els.forEach(function(el,i){sprite(el,IMG.world,i,3,2)})}
+var prevRenderSpr=render;render=function(){prevRenderSpr();apply()};
+apply();})();
