@@ -84,3 +84,4 @@ function tick(){var r=rates();Object.keys(r).forEach(function(k){S.res[k]=Math.m
 (function init(){var away=Math.min(7200,Math.max(0,(Date.now()-(S.last||Date.now()))/1000));if(away>120){var r=rates(),g={};Object.keys(r).forEach(function(k){g[k]=Math.floor(r[k]*away*.5)});gain(g);setTimeout(function(){toast('Produção enquanto esteve fora: '+costText(g))},500)}render();setInterval(tick,1000)})();
 </script><script src="exp1.js"></script><script src="exp2.js"></script></body></html>
 <script src="exp3.js"></script>
+<script src="exp4.js"></script>
