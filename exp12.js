@@ -8,3 +8,5 @@ var prevRender12=render;
 render=function(){var now=Date.now();var tabChanged=tab!==lastTab12;if(tabChanged||now<allowUntil){lastTab12=tab;var y=window.scrollY;prevRender12();dedupeAll();if(!tabChanged&&y>0&&Math.abs(window.scrollY-y)>4)window.scrollTo(0,y)}else{renderHeader();renderNav();dedupeAll()}};
 var prevGo12=go;go=function(t){allowUntil=Date.now()+800;prevGo12(t);lastTab12=t;dedupeAll()};
 dedupeAll();render();})();
+
+var s2=document.createElement('style');s2.textContent='#toast:empty{display:none!important}';document.head.appendChild(s2);
